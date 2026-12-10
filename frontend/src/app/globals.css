@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #07111f;
+  --color-panel: #101d30;
+  --color-line: #263a55;
+  --color-violet: #8878ff;
+  --color-ink: #edf5ff;
+  --color-mist: #a8bbd3;
+  --color-cyan: #45e6ff;
+  --font-sans: var(--font-inter), sans-serif;
+  --font-display: var(--font-space), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-night);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: linear-gradient(rgba(69, 230, 255, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(69, 230, 255, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
+
+@keyframes scan {
+  0%, 35% { clip-path: inset(0 0 100% 0); }
+  55%, 75% { clip-path: inset(0 0 0 0); }
+  95%, 100% { clip-path: inset(100% 0 0 0); }
+}
+
+@keyframes scanline {
+  0%, 35% { top: 0; opacity: 0; }
+  37% { opacity: 1; }
+  55% { top: 100%; opacity: 0; }
+  74% { top: 0; opacity: 0; }
+  76% { opacity: 1; }
+  95%, 100% { top: 100%; opacity: 0; }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.auto-scan {
+  clip-path: inset(0 0 100% 0);
+  animation: scan 9s ease-in-out infinite;
+}
+
+.portrait-human .auto-scan,
+.portrait-human .scan-line,
+.portrait-human .robot-overlay { opacity: 0; animation: none; }
+.portrait-machine .auto-scan { clip-path: inset(0); animation: none; }
+.portrait-machine .robot-overlay { opacity: 1; animation: none; }
+.portrait-machine .scan-line { top: 55%; opacity: 1; animation: none; }
+
+.auto-scan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 5px, rgba(168, 201, 111, 0.1) 6px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.robot-overlay { mix-blend-mode: screen; opacity: 0; animation: overlay-in 9s ease-in-out infinite; }
+
+@keyframes overlay-in {
+  0%, 35% { opacity: 0; transform: scale(1.08); }
+  48%, 75% { opacity: 1; transform: scale(1); }
+  95%, 100% { opacity: 0; transform: scale(0.96); }
+}
+
+.scan-line {
+  opacity: 0;
+  animation: scanline 9s ease-in-out infinite;
+}
+
+.drift { animation: drift 6s ease-in-out infinite; }
+.spin-slow { animation: spin 40s linear infinite; }
+
+.lens { clip-path: inset(0 0 calc(100% - var(--r, 0%)) 0 round 1.5rem); }
+
+.follow-body,
+.follow-head,
+.follow-face {
+  transition: transform 0.2s ease-out;
+}
+
+.follow-body { transform: translate(calc(var(--dx, 0) * 3px), calc(var(--dy, 0) * 3px)); }
+.follow-head { transform: translate(calc(var(--dx, 0) * 12px), calc(var(--dy, 0) * 10px)); }
+.follow-face { transform: translate(calc(var(--dx, 0) * 12px), calc(var(--dy, 0) * 10px)); }
+
+.tilt {
+  transform: perspective(700px)
+    rotateY(calc(var(--dx, 0) * 12deg))
+    rotateX(calc(var(--dy, 0) * -12deg))
+    scale(1.08);
+  transition: transform 0.2s ease-out;
+}
+
+.tilt-card { position: relative; overflow: hidden; transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform 180ms ease, border-color 180ms ease; }
+.tilt-card::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(69,230,255,0.14), transparent 35%); opacity: 0; transition: opacity 180ms ease; }
+.tilt-card:hover::before { opacity: 1; }
+.constellation-node { animation: node-pulse 3s ease-in-out infinite; }
+@keyframes node-pulse { 0%, 100% { box-shadow: 0 0 0 rgba(168,201,111,0); } 50% { box-shadow: 0 0 18px rgba(69,230,255,0.16); } }
+.cursor-blink { animation: blink 1s step-end infinite; color: var(--color-cyan); }
+@keyframes blink { 50% { opacity: 0; } }
+
+.signal-strip { border-block: 1px solid var(--color-line); background: rgba(16, 29, 48, 0.72); }
+.signal-track { animation: signal-scroll 24s linear infinite; white-space: nowrap; }
+@keyframes signal-scroll { from { transform: translateX(0); } to { transform: translateX(-25%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .auto-scan, .scan-line, .drift, .spin-slow, .robot-overlay, .constellation-node, .cursor-blink, .signal-track { animation: none; }
+}
