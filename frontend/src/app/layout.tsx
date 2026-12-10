@@ -1,12 +1,22 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import Navbar from "@/components/Navbar";
 import BackLink from "@/components/BackLink";
 import SiteFooter from "@/components/SiteFooter";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const space = Space_Grotesk({ subsets: ["latin"], variable: "--font-space" });
+const inter = localFont({
+  src: "./fonts/Inter-Variable-Latin.woff2",
+  weight: "100 900",
+  variable: "--font-inter",
+  display: "swap",
+});
+const space = localFont({
+  src: "./fonts/SpaceGrotesk-Variable-Latin.woff2",
+  weight: "300 700",
+  variable: "--font-space",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Elizabeth Maina | Stackora Labs",
