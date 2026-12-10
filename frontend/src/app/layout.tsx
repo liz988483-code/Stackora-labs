@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${space.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${space.variable}`}>
       <body className="antialiased">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Navbar />

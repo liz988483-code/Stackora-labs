@@ -11,7 +11,7 @@ async function ProjectGrid() {
   return (
     <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {projects.map((project, index) => (
-        <article key={project.slug} className="project-card flex flex-col gap-3 rounded-xl border border-line bg-panel p-5 sm:p-6">
+        <article id={project.slug} key={project.slug} className="project-card scroll-mt-28 flex flex-col gap-3 rounded-xl border border-line bg-panel p-5 sm:p-6">
           <ProjectPreview project={project} />
           <p className="font-mono text-[11px] uppercase tracking-wider text-cyan">{String(index + 1).padStart(2, "0")} / {project.category}</p>
           <h2 className="font-display text-xl font-bold">{project.title}</h2>
