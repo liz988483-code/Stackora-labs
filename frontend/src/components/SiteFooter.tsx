@@ -1,4 +1,6 @@
-export default function SiteFooter() {
+export default async function SiteFooter() {
+  "use cache";
+
   return (
     <footer className="mx-auto mt-12 max-w-6xl rounded-t-[2rem] bg-cyan px-7 py-9 text-night sm:px-10 sm:py-11">
       <div className="grid gap-8 md:grid-cols-[1fr_2fr]">
